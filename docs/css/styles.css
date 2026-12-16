@@ -1708,103 +1708,119 @@ dd {
   font-variant-numeric: tabular-nums;
 }
 
-/* Título del producto arriba del video en celular y tablet */
-.hero__top-title {
+
+/* ===== Orden de la primera pantalla en celular (16 dic) ===== */
+.ribbon-corto { display: none; }
+
+@media (max-width: 1023px) {
+  .ribbon-largo { display: none; }
+  .ribbon-corto { display: inline; }
+  .holiday-ribbon__inner { padding: 6px 0; }
+  .header-badge { display: none; }
+
+  .hero { padding-top: 8px; }
+  .hero__grid { gap: 12px; }
+
+  /* El título va primero, luego el video, luego la oferta */
+  .hero__content { display: contents; }
+  .hero__festive-row {
+    order: -1;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero__festive-row > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .santa-medallion { display: none; }
+  .hero__eyebrow { margin-bottom: 6px; }
+  .hero h1 { font-size: clamp(1.6rem, 7.2vw, 2.2rem); }
+  .hero__color {
+    margin-top: 4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .hero__media-note { margin-top: 6px; }
+
+  .video-frame {
+    width: min(100%, calc(56.25vh - 196px), 300px);
+    width: min(100%, calc(56.25svh - 196px), 300px);
+    min-width: 170px;
+  }
+  .hero-video {
+    max-height: calc(100vh - 340px);
+    max-height: calc(100svh - 340px);
+    min-height: 290px;
+  }
+}
+
+/* Barra fija de abajo más delgada */
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+.barra-pedido {
+  border-top: 2px solid var(--crimson);
+  box-shadow: 0 -6px 18px rgba(30, 20, 14, 0.1);
+}
+
+.barra-pedido .barra-pedido__inner {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0 calc(7px + env(safe-area-inset-bottom));
+}
+
+.barra-pedido .barra-pedido__precios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 7px;
   margin: 0;
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 6.4vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  line-height: 1.2;
+}
+
+.barra-pedido .barra-pedido__precios s {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.barra-pedido .barra-pedido__precios strong {
+  font-size: 1.1rem;
   color: var(--ink);
 }
 
-.hero__top-title span {
-  color: var(--crimson);
+.barra-pedido__nota {
+  flex-basis: 100%;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
 }
 
-@media (max-width: 1023px) {
-  .hero__grid {
-    gap: 12px;
-  }
-
-  #hero-titulo {
-    display: none;
-  }
-
-  .video-frame {
-    width: min(100%, calc(56.25vh - 152px), 276px);
-    width: min(100%, calc(56.25svh - 152px), 276px);
-  }
-
-  .hero-video {
-    max-height: calc(100vh - 292px);
-    max-height: calc(100svh - 292px);
-  }
+.barra-pedido .barra-pedido__cta {
+  min-height: 42px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
 }
 
-@media (min-width: 1024px) {
-  .hero__top-title {
-    display: none;
-  }
-}
-
-/* Botones sobre el video corto: sonido y ver en grande */
-.video-frame {
-  position: relative;
-}
-
-.video-controls {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 14px;
+.barra-pedido__accion {
+  flex: 0 0 auto;
   display: flex;
-  gap: 8px;
-  justify-content: center;
-  pointer-events: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
 }
 
-.video-btn {
-  pointer-events: auto;
-  flex: 1 1 0;
-  min-height: 40px;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(13, 10, 9, 0.78);
-  color: #fff;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1.1;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+.barra-pedido .barra-pedido__cuenta {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--crimson);
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.video-btn--sound {
-  background: var(--crimson);
-  animation: videoBtnPulse 1.6s ease-in-out infinite;
-}
-
-.video-btn--sound.is-on {
-  background: rgba(13, 10, 9, 0.78);
-  animation: none;
-}
-
-.video-btn:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-
-@keyframes videoBtnPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .video-btn--sound { animation: none; }
-}
+/* El reloj grande se repetía con el de la barra: en la tarjeta queda solo la fecha */
+.offer-card .countdown__clock { display: none; }
+.offer-card .countdown { padding: 8px 12px; }
