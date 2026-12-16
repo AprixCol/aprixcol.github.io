@@ -1855,3 +1855,6 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 /* El reloj grande se repetía con el de la barra: en la tarjeta queda solo la fecha */
 .offer-card .countdown__clock { display: none; }
 .offer-card .countdown { padding: 8px 12px; }
+
+/* La portada del video llena el marco antes de darle play */
+.hero-video { object-fit: cover; background: #000; }
