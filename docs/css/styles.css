@@ -1858,3 +1858,18 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 /* La portada del video llena el marco antes de darle play */
 .hero-video { object-fit: cover; background: #000; }
+
+/* Garantía visible en la tarjeta de la oferta */
+.offer-card__garantia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #e8f5ee;
+  border: 1px solid #b9dfc9;
+  color: #1a7a43;
+  font-size: 0.9rem;
+}
+.offer-card__garantia svg { flex: 0 0 auto; }
