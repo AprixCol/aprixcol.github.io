@@ -1716,7 +1716,7 @@ dd {
   .ribbon-largo { display: none; }
   .ribbon-corto { display: inline; }
   .holiday-ribbon__inner { padding: 6px 0; }
-  .header-badge { display: none; }
+  .header-badge { font-size: 0.72rem; padding: 4px 9px; }
 
   .hero { padding-top: 8px; }
   .hero__grid { gap: 12px; }
@@ -1726,16 +1726,18 @@ dd {
   .hero__festive-row {
     order: -1;
     justify-content: center;
-    text-align: center;
-  }
-  .hero__festive-row > div {
-    display: flex;
-    flex-direction: column;
     align-items: center;
+    gap: 10px;
+    text-align: left;
   }
-  .santa-medallion { display: none; }
-  .hero__eyebrow { margin-bottom: 6px; }
-  .hero h1 { font-size: clamp(1.6rem, 7.2vw, 2.2rem); }
+  .hero__festive-row > div { min-width: 0; }
+  .santa-medallion { display: inline-flex; }
+  .santa-medallion svg { width: 48px; height: 48px; }
+  .hero__eyebrow { display: none; }
+  .hero h1 {
+    font-size: clamp(1.45rem, 6.6vw, 2.1rem);
+    line-height: 1.1;
+  }
   .hero__color {
     margin-top: 4px;
     font-size: 0.88rem;
