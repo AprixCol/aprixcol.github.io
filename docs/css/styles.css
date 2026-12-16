@@ -1631,3 +1631,79 @@ dd {
     transition: none;
   }
 }
+
+
+/* Promoción 2 x 1 y contador de Navidad */
+.offer-card__claim {
+  margin: 0.35rem 0 0;
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--crimson);
+}
+
+.countdown {
+  margin-top: 1rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 14px;
+  background: var(--crimson-soft);
+  border: 1px solid var(--line-strong);
+  text-align: center;
+}
+
+.countdown__label {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  color: var(--crimson-deep);
+  font-weight: 600;
+}
+
+.countdown__clock {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.countdown__clock[hidden],
+.countdown__label[hidden],
+.countdown__ended[hidden] {
+  display: none;
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.3rem;
+  padding: 0.4rem 0.3rem;
+  border-radius: 10px;
+  background: var(--crimson);
+  color: #fff;
+}
+
+.countdown__unit strong {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__unit small {
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+.countdown__ended {
+  margin: 0;
+  font-weight: 600;
+  color: var(--crimson-deep);
+}
+
+.barra-pedido__cuenta {
+  margin: 0.1rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--crimson);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
