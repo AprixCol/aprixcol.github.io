@@ -1749,3 +1749,62 @@ dd {
     display: none;
   }
 }
+
+/* Botones sobre el video corto: sonido y ver en grande */
+.video-frame {
+  position: relative;
+}
+
+.video-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.video-btn {
+  pointer-events: auto;
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(13, 10, 9, 0.78);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.video-btn--sound {
+  background: var(--crimson);
+  animation: videoBtnPulse 1.6s ease-in-out infinite;
+}
+
+.video-btn--sound.is-on {
+  background: rgba(13, 10, 9, 0.78);
+  animation: none;
+}
+
+.video-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes videoBtnPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-btn--sound { animation: none; }
+}

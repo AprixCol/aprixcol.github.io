@@ -160,6 +160,10 @@
               <source src="assets/media/video-corto-aprix.mp4" type="video/mp4">
               Tu navegador no puede reproducir este video.
             </video>
+            <div class="video-controls">
+              <button type="button" class="video-btn video-btn--sound" data-video-sound aria-pressed="false">🔊 Activar sonido</button>
+              <button type="button" class="video-btn" data-video-full>⛶ Ver en grande</button>
+            </div>
           </div>
           <p class="hero__media-note">Video corto · <a href="#video-completo">Ver video explicativo completo ↓</a></p>
         </div>
@@ -742,6 +746,54 @@
   </aside>
 
   <script src="js/snow.js" defer></script>
+<script>
+  (function () {
+    var video = document.querySelector('.hero-video');
+    var soundBtn = document.querySelector('[data-video-sound]');
+    var fullBtn = document.querySelector('[data-video-full]');
+    if (!video || !soundBtn || !fullBtn) return;
+
+    function showSound() {
+      var on = !video.muted;
+      soundBtn.textContent = on ? '🔇 Silenciar' : '🔊 Activar sonido';
+      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      soundBtn.classList.toggle('is-on', on);
+    }
+
+    function turnSoundOn(restart) {
+      video.muted = false;
+      video.volume = 1;
+      if (restart) { try { video.currentTime = 0; } catch (e) {} }
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      showSound();
+    }
+
+    soundBtn.addEventListener('click', function () {
+      if (video.muted) {
+        turnSoundOn(true);
+      } else {
+        video.muted = true;
+        showSound();
+      }
+    });
+
+    fullBtn.addEventListener('click', function () {
+      turnSoundOn(false);
+      if (video.requestFullscreen) {
+        video.requestFullscreen().catch(function () {
+          if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        });
+      } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    });
+
+    video.addEventListener('volumechange', showSound);
+  })();
+</script>
   <script>
   (function () {
     var FIN = Date.parse('2026-12-24T23:59:59-05:00');
