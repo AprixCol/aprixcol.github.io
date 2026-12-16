@@ -1759,7 +1759,7 @@ dd {
 }
 
 /* Barra fija de abajo más delgada */
-body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 .barra-pedido {
   border-top: 2px solid var(--crimson);
@@ -1773,31 +1773,60 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   padding: 7px 0 calc(7px + env(safe-area-inset-bottom));
 }
 
-.barra-pedido .barra-pedido__precios {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 7px;
+.barra-pedido__oferta { min-width: 0; }
+
+.barra-pedido .barra-pedido__producto {
   margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
   line-height: 1.2;
+  white-space: nowrap;
 }
 
-.barra-pedido .barra-pedido__precios s {
-  font-size: 0.78rem;
-  color: var(--muted);
+.barra-pedido .barra-pedido__precios {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 1px 0;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .barra-pedido .barra-pedido__precios strong {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
+  font-weight: 800;
   color: var(--ink);
 }
 
-.barra-pedido__nota {
-  flex-basis: 100%;
-  font-size: 0.74rem;
+.barra-pedido .barra-pedido__precios s {
+  font-size: 0.8rem;
   color: var(--muted);
-  font-weight: 600;
 }
+
+.barra-pedido__desc {
+  align-self: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #1f8a4c;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.barra-pedido .barra-pedido__pago {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1a7a43;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.barra-pedido .barra-pedido__pago svg { flex: 0 0 auto; }
 
 .barra-pedido .barra-pedido__cta {
   min-height: 42px;
