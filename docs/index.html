@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://atooadm.github.io/Landing-Cabecero/assets/media/00-hero-Car_seat_headrest_tablet_display_20260921164400.jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="assets/media/00-hero-Car_seat_headrest_tablet_display_20260921164400.jpeg">
-  <link rel="stylesheet" href="css/styles.css?v=20261216g">
+  <link rel="stylesheet" href="css/styles.css?v=20261217a">
   <!-- Meta Pixel -->
   <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -760,6 +760,25 @@
     </div>
   </aside>
 
+  <div class="modal-ciudad" id="modal-ciudad" hidden>
+    <div class="modal-ciudad__caja" role="dialog" aria-modal="true" aria-labelledby="modal-ciudad-titulo">
+      <button type="button" class="modal-ciudad__cerrar" data-cerrar aria-label="Cerrar">&times;</button>
+      <h2 id="modal-ciudad-titulo">¿En qué ciudad te encuentras?</h2>
+      <form id="form-ciudad" novalidate>
+        <div class="modal-ciudad__opciones">
+          <label class="modal-ciudad__opcion"><input type="radio" name="ciudad" value="Bogotá"> <span>Bogotá</span></label>
+          <label class="modal-ciudad__opcion"><input type="radio" name="ciudad" value="otra"> <span>Otra ciudad</span></label>
+        </div>
+        <div id="ciudad-otra" class="modal-ciudad__otra" hidden>
+          <label for="ciudad-campo">Escribe tu ciudad</label>
+          <input id="ciudad-campo" type="text" autocomplete="address-level2" placeholder="Por ejemplo: Medellín">
+        </div>
+        <p id="ciudad-aviso" class="modal-ciudad__aviso" aria-live="polite"></p>
+        <a id="ciudad-ir" class="btn btn-wa modal-ciudad__ir is-disabled" aria-disabled="true" href="https://wa.me/573208747279" target="_blank" rel="noopener">Seguir por WhatsApp</a>
+      </form>
+    </div>
+  </div>
+
   <script src="js/snow.js" defer></script>
   <script>
   (function () {
@@ -801,17 +820,99 @@
   })();
   </script>
   <script>
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-    if (!a || typeof fbq !== 'function') return;
-    var sec = a.closest('section, aside');
-    fbq('track', 'Contact', {
-      content_name: 'Cabeceros Aprix 2x1',
-      value: 479900,
-      currency: 'COP',
-      boton: sec && sec.id ? sec.id : (sec ? sec.className : 'sin_seccion')
+  /* Antes de abrir WhatsApp se pregunta la ciudad */
+  (function () {
+    var modal = document.getElementById('modal-ciudad');
+    var form = document.getElementById('form-ciudad');
+    var otra = document.getElementById('ciudad-otra');
+    var campo = document.getElementById('ciudad-campo');
+    var aviso = document.getElementById('ciudad-aviso');
+    var ir = document.getElementById('ciudad-ir');
+    if (!modal || !form) return;
+    var NUM = '573208747279';
+    var origen = 'sin_seccion';
+    var ultimoFoco = null;
+
+    function eleccion() {
+      var r = form.querySelector('input[name="ciudad"]:checked');
+      if (!r) return null;
+      if (r.value === 'Bogotá') return 'Bogotá';
+      var t = (campo.value || '').trim();
+      return t ? t : '';
+    }
+    function actualizar() {
+      var r = form.querySelector('input[name="ciudad"]:checked');
+      otra.hidden = !(r && r.value === 'otra');
+      var c = eleccion();
+      var texto;
+      if (c === 'Bogotá') {
+        aviso.innerHTML = '<strong>Envío gratis a Bogotá.</strong> Entrega en un plazo de 48 horas y pagas al recibir.';
+        aviso.className = 'modal-ciudad__aviso modal-ciudad__aviso--gratis';
+        texto = 'Hola Santiago, estoy en Bogotá y quiero el par de cabeceros con tablet con envío gratis.';
+      } else if (r && r.value === 'otra') {
+        aviso.innerHTML = '<strong>Enviamos a todo el país.</strong> Te cotizamos el envío por WhatsApp.';
+        aviso.className = 'modal-ciudad__aviso';
+        texto = 'Hola Santiago, estoy en ' + (c || '[mi ciudad]') + ' y quiero el par de cabeceros con tablet. ¿Cuánto vale el envío?';
+      } else {
+        aviso.textContent = '';
+        aviso.className = 'modal-ciudad__aviso';
+      }
+      var listo = c === 'Bogotá' || (c && c.length > 1);
+      ir.setAttribute('aria-disabled', listo ? 'false' : 'true');
+      ir.classList.toggle('is-disabled', !listo);
+      ir.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texto || '');
+    }
+    function abrir(a) {
+      var sec = a.closest('section, aside');
+      origen = sec && sec.id ? sec.id : (sec ? sec.className : 'sin_seccion');
+      ultimoFoco = a;
+      modal.hidden = false;
+      document.body.classList.add('modal-abierto');
+      actualizar();
+      var primero = form.querySelector('input[name="ciudad"]');
+      if (primero) primero.focus();
+    }
+    function cerrar() {
+      modal.hidden = true;
+      document.body.classList.remove('modal-abierto');
+      if (ultimoFoco) ultimoFoco.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+      if (!a || a === ir) return;
+      e.preventDefault();
+      abrir(a);
+    }, true);
+
+    form.addEventListener('change', actualizar);
+    campo.addEventListener('input', actualizar);
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (ir.getAttribute('aria-disabled') === 'false') ir.click(); });
+    ir.addEventListener('click', function (e) {
+      if (ir.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        if (form.querySelector('input[value="otra"]:checked')) campo.focus();
+        return;
+      }
+      if (typeof fbq === 'function') {
+        var c = eleccion();
+        fbq('track', 'Contact', {
+          content_name: 'Cabeceros Aprix 2x1',
+          value: 479900,
+          currency: 'COP',
+          boton: origen,
+          ciudad: c === 'Bogotá' ? 'Bogota' : 'otra_ciudad'
+        });
+      }
+      setTimeout(cerrar, 300);
     });
-  });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || (e.target.closest && e.target.closest('[data-cerrar]'))) cerrar();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) cerrar();
+    });
+  })();
   (function () {
     var obj = document.getElementById('especificaciones');
     if (!obj || !('IntersectionObserver' in window)) return;

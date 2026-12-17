@@ -1873,3 +1873,80 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   font-size: 0.9rem;
 }
 .offer-card__garantia svg { flex: 0 0 auto; }
+
+/* Pregunta de la ciudad antes de WhatsApp (17 dic) */
+.modal-ciudad {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 12, 8, 0.55);
+  padding: 0;
+}
+.modal-ciudad[hidden] { display: none; }
+body.modal-abierto { overflow: hidden; }
+.modal-ciudad__caja {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border-radius: 18px 18px 0 0;
+  padding: 22px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+}
+@media (min-width: 600px) {
+  .modal-ciudad { align-items: center; padding: 16px; }
+  .modal-ciudad__caja { border-radius: 18px; }
+}
+.modal-ciudad h2 {
+  margin: 0 32px 14px 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+.modal-ciudad__cerrar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-tinted);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-ciudad__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modal-ciudad__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+.modal-ciudad__opcion input { accent-color: var(--crimson); width: 18px; height: 18px; }
+.modal-ciudad__opcion:has(input:checked) { border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson); }
+.modal-ciudad__otra { margin-top: 12px; }
+.modal-ciudad__otra label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.modal-ciudad__otra input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.modal-ciudad__aviso { margin: 12px 0 0; font-size: 0.92rem; color: var(--ink); line-height: 1.4; }
+.modal-ciudad__aviso:empty { display: none; }
+.modal-ciudad__aviso--gratis { color: #1a7a43; }
+.modal-ciudad__ir { display: flex; justify-content: center; width: 100%; margin-top: 14px; min-height: 50px; }
+.modal-ciudad__ir.is-disabled { opacity: 0.5; }
